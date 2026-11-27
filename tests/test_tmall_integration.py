@@ -14,7 +14,7 @@ from app.engines import get_engine_by_name
 from app.engines.base import OurReceipt
 
 # 真实文件路径（本地环境）
-TMALL_DIR = Path(r"D:\代码仓库\天猫优品核对\input")
+TMALL_DIR = Path(r"/Users/yimingxu/Dev/代码仓库/天猫优品核对/input")
 SETTLEMENT_FILE = TMALL_DIR / "需开票结算单-智屏-经销.xlsx"
 RECEIPT_FILE = TMALL_DIR / "天猫优品-智屏-经销-签收明细表.xlsx"
 
