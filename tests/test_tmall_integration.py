@@ -5,6 +5,8 @@
 真实文件路径依赖本地环境，文件不存在时 skip（不影响 CI）。
 """
 import io
+import os
+import sys
 from pathlib import Path
 
 import pandas as pd
@@ -13,8 +15,10 @@ import pytest
 from app.engines import get_engine_by_name
 from app.engines.base import OurReceipt
 
-# 真实文件路径（本地环境）
-TMALL_DIR = Path(r"/Users/yimingxu/Dev/代码仓库/天猫优品核对/input")
+# 真实文件路径（本地环境）：跟机器绑定，默认按平台给，可用 TMALL_DIR 覆盖
+TMALL_DIR = Path(os.environ.get("TMALL_DIR") or (
+    r"D:\代码仓库\天猫优品核对\input" if sys.platform == "win32"
+    else "/Users/yimingxu/Dev/代码仓库/天猫优品核对/input"))
 SETTLEMENT_FILE = TMALL_DIR / "需开票结算单-智屏-经销.xlsx"
 RECEIPT_FILE = TMALL_DIR / "天猫优品-智屏-经销-签收明细表.xlsx"
 
