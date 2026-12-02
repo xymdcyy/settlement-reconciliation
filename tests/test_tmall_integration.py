@@ -18,7 +18,7 @@ from app.engines.base import OurReceipt
 # 真实文件路径（本地环境）：跟机器绑定，默认按平台给，可用 TMALL_DIR 覆盖
 TMALL_DIR = Path(os.environ.get("TMALL_DIR") or (
     r"D:\代码仓库\天猫优品核对\input" if sys.platform == "win32"
-    else "/Users/yimingxu/Dev/代码仓库/天猫优品核对/input"))
+    else "/Users/yimingxu/Dev/archive/代码仓库/天猫优品核对/input"))
 SETTLEMENT_FILE = TMALL_DIR / "需开票结算单-智屏-经销.xlsx"
 RECEIPT_FILE = TMALL_DIR / "天猫优品-智屏-经销-签收明细表.xlsx"
 
